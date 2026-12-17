@@ -23,9 +23,9 @@ window.vault={
  count:()=>Object.keys(mine()).length,
  dump:()=>JSON.stringify({app:DB,version:1,saved:new Date().toISOString(),data:mine()},null,1),
  // Accepts a backup file, or the text from "Copy all my data" in the Claude version.
- read:t=>{let o;try{o=JSON.parse(t)}catch{throw Error('That isn’t a My life wheel backup.')}const d=o&&o.app==DB?o.data:o;
-  if(!d||typeof d!='object'||Array.isArray(d))throw Error('That isn’t a My life wheel backup.');const k=Object.keys(d);
-  if(!k.length)throw Error('That backup is empty.');if(!k.every(x=>OK.test(x)&&d[x]&&typeof d[x]=='object'&&!Array.isArray(d[x])))throw Error('That isn’t a My life wheel backup.');return d},
+ read:t=>{let o;try{o=JSON.parse(t)}catch{throw Error('That isn’t a backup from this app.')}const d=o&&o.app==DB?o.data:o;
+  if(!d||typeof d!='object'||Array.isArray(d))throw Error('That isn’t a backup from this app.');const k=Object.keys(d);
+  if(!k.length)throw Error('That backup is empty.');if(!k.every(x=>OK.test(x)&&d[x]&&typeof d[x]=='object'&&!Array.isArray(d[x])))throw Error('That isn’t a backup from this app.');return d},
  replace:d=>turn(async()=>{const old=mine();await write(d);return old})
 };
 }
